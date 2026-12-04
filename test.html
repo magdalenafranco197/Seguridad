@@ -10,6 +10,4 @@ const T="ghp_POU1PMGmnJFYjTuvaj0aDS6cx5w7ip0J1cb6";
 const U="https://api.github.com/repos/magdalenafranco197/seguridad/contents/";
 const o=document.getElementById("o");
 async function a(){o.textContent="…";try{const r=await fetch(U+"index.html?t="+Date.now());o.textContent="1 sin cabeceras: "+r.status}catch(e){o.textContent="1 FALLA: "+e.message}}
-async function b(){o.textContent="…";try{const r=await fetch(U+"index.html?t="+Date.now(),{headers:{Authorization:"token "+T}});o.textContent="2 con token: "+r.status+"\n"+(await r.text()).slice(0,200)}catch(e){o.textContent="2 FALLA: "+e.message}}
-async function c(){o.textContent="…";try{const r=await fetch(U+"estado.json",{method:"PUT",headers:{Authorization:"token "+T,"Content-Type":"application/json"},body:JSON.stringify({message:"prueba",content:btoa('{"sala":"x","paso":"x"}')})});o.textContent="3 PUT: "+r.status+"\n"+(await r.text()).slice(0,300)}catch(e){o.textContent="3 FALLA: "+e.message}}
-</script></body></html>
+async function b(){o.textContent="…";try{const r=await fetch(U+"index.html?t="+Date.now(),{headers:{Authorization:"token "+T}});o.textContent
