@@ -86,12 +86,19 @@ function enviar(txt){
 }
 
 async function nuevoBucket(){
-  const r = await fetch("https://kvdb.io/", {
-    method: "POST",
-    headers: {"Content-Type":"application/x-www-form-urlencoded"},
-    body: "email=kit" + Math.floor(Math.random()*99999) + "@example.com"
-  });
-  return (await r.text()).trim();
+  for(let i = 0; i < 4; i++){
+    try{
+      const r = await fetch("https://kvdb.io/", {
+        method: "POST",
+        headers: {"Content-Type":"application/x-www-form-urlencoded"},
+        body: "email=kit" + Date.now() + Math.floor(Math.random()*999) + "@gmail.com"
+      });
+      const t = (await r.text()).trim();
+      if(/^[A-Za-z0-9]{15,40}$/.test(t)) return t;
+    }catch(e){}
+    await new Promise(r => setTimeout(r, 900));
+  }
+  return null;
 }
 
 async function escribirPaso(p){
@@ -216,7 +223,7 @@ async function poll(){
   if(p === "final") return final();
   pintar(p);
 }
-setInterval(poll, 2000);
+setInterval(poll, 2500);
 
 /* ---------- PANEL ---------- */
 function base(){ return location.origin + location.pathname; }
@@ -235,9 +242,12 @@ async function mandar(p){
 
 async function panel(){
   if(!SALA){
-    $("#pantalla").innerHTML = "<h1>Creando sala…</h1>";
-    try{ SALA = await nuevoBucket(); }
-    catch(e){ $("#pantalla").innerHTML = "<h1>No se pudo crear la sala</h1><p class='sub'>Revisa la conexión y recarga.</p>"; return; }
+    $("#pantalla").innerHTML = "<h1>Creando sala…</h1><p class='sub'>Unos segundos.</p>";
+    SALA = await nuevoBucket();
+    if(!SALA){
+      $("#pantalla").innerHTML = "<h1>No se pudo crear la sala</h1><p class='sub'>Pulsa reintentar.</p><button onclick='location.reload()'>Reintentar</button>";
+      return;
+    }
   }
   $("#barra").style.width = "0";
   $("#pantalla").innerHTML = `
